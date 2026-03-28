@@ -2,9 +2,7 @@ namespace Week8;
 
 public class FileResource :  Resource, IDisposable
 {
-    private FileStream? _fs { get; set; } = null;
-    
-    public FileResource(string name, bool isOpen) : base(name, isOpen)
+    public FileResource(string name) : base(name)
     { }
     
     public override void Open()
@@ -14,7 +12,7 @@ public class FileResource :  Resource, IDisposable
 
     public override void Close()
     {
-        _fs.Dispose();
+        Dispose();
     }
 
     public void Dispose()
